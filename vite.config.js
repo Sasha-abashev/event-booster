@@ -15,4 +15,17 @@ export default defineConfig({
     outDir: '../dist',
   },
   plugins: [injectHTML(), FullReload(['./src/**/**.html'])],
-})
+    // ...
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://app.ticketmaster.com', // ЦЕЛЬ TICKETMASTER
+        changeOrigin: true, 
+        rewrite: (path) => path.replace(/^\/api/, ''), 
+      },
+    },
+  },
+});
+
+
+
