@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "event-boost",
   "private": true,
   "version": "0.0.0",
@@ -7,6 +8,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build --base=/Event-boost/",
+=======
+  "name": "event-booster",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "homepage": "https://Sasha-abashev.github.io/event-booster/",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=/event-booster/",
+>>>>>>> 07cb61a460599b4b1b5e26cbf44f64833501d02a
     "preview": "vite preview",
     "deploy": "gh-pages -d dist",
     "predeploy": "npm run build"
