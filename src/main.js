@@ -41,3 +41,29 @@
       image:null
     }));
   };
+
+  const api = {
+  async fetchEvents(url, params = {}) {
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetch(`${url}?${qs}`);
+    if (!res.ok) throw new Error('eror');
+    return res.json();
+  },
+  async loadMock(n = 20) {
+    return mock(n);
+  },
+  async loadAll() {
+   
+    const [mocked, remote] = await Promise.all([
+      api.loadMock(10),
+      api.fetchEvents('')
+    ]);
+    return [...mocked, ...remote];
+  }
+};
+
+
+api.loadAll().then(items => {
+  state.items = items;
+  renderGrid(items); 
+});
